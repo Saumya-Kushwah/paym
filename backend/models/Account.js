@@ -1,0 +1,21 @@
+import mongoose from "mongoose";
+
+const accountSchema = new mongoose.Schema(
+    {
+        userId: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            required: true
+        },
+
+        balance: {
+            type: Number,
+            required: true,
+            min: 0,
+            max: 100000
+        }
+    },
+    { timestamps: true }
+);
+
+export default mongoose.model("Account", accountSchema);
